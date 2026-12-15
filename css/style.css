@@ -1089,6 +1089,75 @@ body[data-view="axis"] .service-card {
 .photo-lightbox__nav--previous { left: 14px; }.photo-lightbox__nav--next { right: 14px; }
 .photo-lightbox__counter { margin: 10px 0 0; text-align: center; color: rgba(255,255,255,.7); font-size: 12px; }
 body.lightbox-open { overflow: hidden; }
+@media (max-width: 640px) {
+  .project-gallery {
+    margin: 32px 0 38px;
+    padding: 18px;
+    border-radius: 20px;
+  }
+  .project-gallery__heading {
+    display: block;
+    margin-bottom: 16px;
+  }
+  .project-gallery__heading h2 {
+    font-size: 22px;
+  }
+  .project-gallery__heading p {
+    margin-top: 4px;
+    font-size: 13px;
+  }
+  .project-gallery__slide {
+    height: 220px;
+  }
+  .project-gallery__controls {
+    justify-content: space-between;
+  }
+  .project-gallery__controls .carousel-button {
+    width: 44px;
+    height: 44px;
+  }
+  .photo-lightbox {
+    padding: 8px;
+  }
+  .photo-lightbox__dialog {
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    padding: 10px;
+    border-radius: 14px;
+  }
+  .photo-lightbox__toolbar {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .photo-lightbox__toolbar h2 {
+    padding-top: 8px;
+    font-size: 14px;
+  }
+  .photo-lightbox__toolbar > div {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .photo-lightbox__toolbar button {
+    min-width: 34px;
+    width: 34px;
+    height: 36px;
+    margin-left: 3px;
+    padding: 0;
+  }
+  .photo-lightbox__stage {
+    min-height: 220px;
+    max-height: calc(100dvh - 112px);
+  }
+  .photo-lightbox__stage img {
+    max-height: calc(100dvh - 132px);
+  }
+  .photo-lightbox__nav {
+    width: 38px;
+    height: 38px;
+  }
+  .photo-lightbox__nav--previous { left: 8px; }
+  .photo-lightbox__nav--next { right: 8px; }
+}
 .detail-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
