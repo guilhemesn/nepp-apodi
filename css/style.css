@@ -1138,13 +1138,7 @@ body.lightbox-open { overflow: hidden; }
     display: flex;
     flex-shrink: 0;
   }
-  .photo-lightbox__toolbar button {
-    min-width: 34px;
-    width: 34px;
-    height: 36px;
-    margin-left: 3px;
-    padding: 0;
-  }
+  .photo-lightbox__toolbar button { min-width: 38px; width: 38px; height: 38px; margin-left: 3px; padding: 0; }
   .photo-lightbox__stage {
     min-height: 220px;
     max-height: calc(100dvh - 112px);

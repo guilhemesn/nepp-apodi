@@ -319,7 +319,7 @@ function initializeProjectGallery(photos) {
     setImage(index);
     lightbox.hidden = false;
     document.body.classList.add("lightbox-open");
-    lightbox.querySelector("[data-lightbox-zoom-in]").focus();
+    lightbox.querySelector("[data-lightbox-close]").focus();
   };
   carousel.addEventListener("click", (event) => {
     const image = event.target.closest("img[data-gallery-index]");
@@ -328,9 +328,6 @@ function initializeProjectGallery(photos) {
   lightbox.querySelectorAll("[data-lightbox-close]").forEach((button) => button.addEventListener("click", close));
   lightbox.querySelector("[data-lightbox-next]").addEventListener("click", () => setImage(current + 1));
   lightbox.querySelector("[data-lightbox-previous]").addEventListener("click", () => setImage(current - 1));
-  lightbox.querySelector("[data-lightbox-zoom-in]").addEventListener("click", () => { zoom = Math.min(3, zoom + 0.25); lightboxImage.style.transform = `scale(${zoom})`; });
-  lightbox.querySelector("[data-lightbox-zoom-out]").addEventListener("click", () => { zoom = Math.max(1, zoom - 0.25); lightboxImage.style.transform = `scale(${zoom})`; });
-  lightbox.querySelector("[data-lightbox-zoom-reset]").addEventListener("click", () => setImage(current));
   lightboxImage.addEventListener("wheel", (event) => { event.preventDefault(); zoom = Math.min(3, Math.max(1, zoom + (event.deltaY < 0 ? 0.15 : -0.15))); lightboxImage.style.transform = `scale(${zoom})`; }, { passive: false });
   lightboxImage.addEventListener("touchstart", (event) => {
     if (event.touches.length !== 2) return;
