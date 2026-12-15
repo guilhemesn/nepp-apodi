@@ -291,7 +291,16 @@ function initializeProjectGallery(photos) {
   if (!lightbox || !lightboxImage || !counter) return;
   let current = 0;
   let zoom = 1;
+  let pinchStartDistance = 0;
+  let pinchStartZoom = 1;
   let lastFocus;
+  const distanceBetweenTouches = (touches) => {
+    const [first, second] = touches;
+    return Math.hypot(
+      second.clientX - first.clientX,
+      second.clientY - first.clientY,
+    );
+  };
   const setImage = (index) => {
     current = (index + photos.length) % photos.length;
     zoom = 1;
@@ -323,6 +332,23 @@ function initializeProjectGallery(photos) {
   lightbox.querySelector("[data-lightbox-zoom-out]").addEventListener("click", () => { zoom = Math.max(1, zoom - 0.25); lightboxImage.style.transform = `scale(${zoom})`; });
   lightbox.querySelector("[data-lightbox-zoom-reset]").addEventListener("click", () => setImage(current));
   lightboxImage.addEventListener("wheel", (event) => { event.preventDefault(); zoom = Math.min(3, Math.max(1, zoom + (event.deltaY < 0 ? 0.15 : -0.15))); lightboxImage.style.transform = `scale(${zoom})`; }, { passive: false });
+  lightboxImage.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 2) return;
+    pinchStartDistance = distanceBetweenTouches(event.touches);
+    pinchStartZoom = zoom;
+  }, { passive: true });
+  lightboxImage.addEventListener("touchmove", (event) => {
+    if (event.touches.length !== 2 || !pinchStartDistance) return;
+    event.preventDefault();
+    zoom = Math.min(
+      3,
+      Math.max(1, pinchStartZoom * (distanceBetweenTouches(event.touches) / pinchStartDistance)),
+    );
+    lightboxImage.style.transform = `scale(${zoom})`;
+  }, { passive: false });
+  lightboxImage.addEventListener("touchend", () => {
+    pinchStartDistance = 0;
+  }, { passive: true });
   document.addEventListener("keydown", (event) => {
     if (lightbox.hidden) return;
     if (event.key === "Escape") close();

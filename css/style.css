@@ -1085,6 +1085,7 @@ body[data-view="axis"] .service-card {
 .photo-lightbox__toolbar button { min-width: 38px; height: 38px; margin-left: 5px; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; background: transparent; color: #fff; cursor: pointer; }
 .photo-lightbox__stage { position: relative; display: grid; place-items: center; min-height: 260px; max-height: calc(100vh - 150px); overflow: hidden; border-radius: 12px; background: #071713; }
 .photo-lightbox__stage img { max-width: 100%; max-height: calc(100vh - 170px); object-fit: contain; transform-origin: center; transition: transform .15s ease; }
+.photo-lightbox__stage img { touch-action: none; user-select: none; }
 .photo-lightbox__nav { position: absolute; z-index: 2; top: 50%; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--forest); font-size: 22px; cursor: pointer; transform: translateY(-50%); }
 .photo-lightbox__nav--previous { left: 14px; }.photo-lightbox__nav--next { right: 14px; }
 .photo-lightbox__counter { margin: 10px 0 0; text-align: center; color: rgba(255,255,255,.7); font-size: 12px; }
