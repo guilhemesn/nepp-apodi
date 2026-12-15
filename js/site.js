@@ -291,8 +291,13 @@ function initializeProjectGallery(photos) {
   if (!lightbox || !lightboxImage || !counter) return;
   let current = 0;
   let zoom = 1;
+  let offsetX = 0;
+  let offsetY = 0;
   let pinchStartDistance = 0;
   let pinchStartZoom = 1;
+  let pinchStartOffsetX = 0;
+  let pinchStartOffsetY = 0;
+  let pinchStartMidpoint = null;
   let lastFocus;
   const distanceBetweenTouches = (touches) => {
     const [first, second] = touches;
@@ -301,12 +306,25 @@ function initializeProjectGallery(photos) {
       second.clientY - first.clientY,
     );
   };
+  const midpointBetweenTouches = (touches) => ({
+    x: (touches[0].clientX + touches[1].clientX) / 2,
+    y: (touches[0].clientY + touches[1].clientY) / 2,
+  });
+  const applyTransform = () => {
+    lightboxImage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${zoom})`;
+  };
+  const getStageCenter = () => {
+    const rect = lightboxImage.closest(".photo-lightbox__stage").getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  };
   const setImage = (index) => {
     current = (index + photos.length) % photos.length;
     zoom = 1;
+    offsetX = 0;
+    offsetY = 0;
     lightboxImage.src = new URL(photos[current].src, siteRoot).href;
     lightboxImage.alt = photos[current].alt || `Foto ${current + 1} do projeto`;
-    lightboxImage.style.transform = "scale(1)";
+    applyTransform();
     counter.textContent = `${current + 1} de ${photos.length}`;
   };
   const close = () => {
@@ -328,23 +346,46 @@ function initializeProjectGallery(photos) {
   lightbox.querySelectorAll("[data-lightbox-close]").forEach((button) => button.addEventListener("click", close));
   lightbox.querySelector("[data-lightbox-next]").addEventListener("click", () => setImage(current + 1));
   lightbox.querySelector("[data-lightbox-previous]").addEventListener("click", () => setImage(current - 1));
-  lightboxImage.addEventListener("wheel", (event) => { event.preventDefault(); zoom = Math.min(3, Math.max(1, zoom + (event.deltaY < 0 ? 0.15 : -0.15))); lightboxImage.style.transform = `scale(${zoom})`; }, { passive: false });
+  lightboxImage.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    const oldZoom = zoom;
+    const nextZoom = Math.min(3, Math.max(1, zoom + (event.deltaY < 0 ? 0.15 : -0.15)));
+    if (nextZoom === oldZoom) return;
+    const center = getStageCenter();
+    const localX = (event.clientX - center.x - offsetX) / oldZoom;
+    const localY = (event.clientY - center.y - offsetY) / oldZoom;
+    offsetX = event.clientX - center.x - localX * nextZoom;
+    offsetY = event.clientY - center.y - localY * nextZoom;
+    zoom = nextZoom;
+    applyTransform();
+  }, { passive: false });
   lightboxImage.addEventListener("touchstart", (event) => {
     if (event.touches.length !== 2) return;
     pinchStartDistance = distanceBetweenTouches(event.touches);
     pinchStartZoom = zoom;
+    pinchStartOffsetX = offsetX;
+    pinchStartOffsetY = offsetY;
+    pinchStartMidpoint = midpointBetweenTouches(event.touches);
   }, { passive: true });
   lightboxImage.addEventListener("touchmove", (event) => {
     if (event.touches.length !== 2 || !pinchStartDistance) return;
     event.preventDefault();
-    zoom = Math.min(
+    const nextZoom = Math.min(
       3,
       Math.max(1, pinchStartZoom * (distanceBetweenTouches(event.touches) / pinchStartDistance)),
     );
-    lightboxImage.style.transform = `scale(${zoom})`;
+    const midpoint = midpointBetweenTouches(event.touches);
+    const center = getStageCenter();
+    const localX = (pinchStartMidpoint.x - center.x - pinchStartOffsetX) / pinchStartZoom;
+    const localY = (pinchStartMidpoint.y - center.y - pinchStartOffsetY) / pinchStartZoom;
+    zoom = nextZoom;
+    offsetX = midpoint.x - center.x - localX * zoom;
+    offsetY = midpoint.y - center.y - localY * zoom;
+    applyTransform();
   }, { passive: false });
   lightboxImage.addEventListener("touchend", () => {
     pinchStartDistance = 0;
+    pinchStartMidpoint = null;
   }, { passive: true });
   document.addEventListener("keydown", (event) => {
     if (lightbox.hidden) return;
