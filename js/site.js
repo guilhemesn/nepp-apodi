@@ -245,6 +245,90 @@ function renderProjectDetail(projects) {
   project.objectives.forEach((objective) => {
     objectives.append(createTextElement("li", "", objective));
   });
+  renderProjectGallery(project);
+}
+
+function renderProjectGallery(project) {
+  const gallery = document.querySelector("[data-project-gallery]");
+  const track = gallery?.querySelector("[data-gallery-track]");
+  if (!gallery || !track || !Array.isArray(project.gallery) || !project.gallery.length)
+    return;
+  project.gallery.forEach((photo, index) => {
+    const slide = document.createElement("div");
+    slide.className = "project-gallery__slide swiper-slide";
+    const image = document.createElement("img");
+    image.src = new URL(photo.src, siteRoot).href;
+    image.alt = photo.alt || `Foto ${index + 1} do projeto`;
+    image.loading = index === 0 ? "eager" : "lazy";
+    image.decoding = "async";
+    image.dataset.galleryIndex = String(index);
+    slide.append(image);
+    track.append(slide);
+  });
+  gallery.hidden = false;
+  initializeProjectGallery(project.gallery);
+}
+
+function initializeProjectGallery(photos) {
+  const gallery = document.querySelector("[data-project-gallery]");
+  const carousel = gallery?.querySelector(".project-gallery__swiper");
+  if (!gallery || !carousel || !window.Swiper) return;
+  const swiper = new window.Swiper(carousel, {
+    loop: photos.length > 1,
+    slidesPerView: 1,
+    spaceBetween: 16,
+    speed: 650,
+    autoplay: { delay: 3200, disableOnInteraction: false, pauseOnMouseEnter: true },
+    navigation: {
+      nextEl: gallery.querySelector("[data-gallery-next]"),
+      prevEl: gallery.querySelector("[data-gallery-previous]"),
+    },
+    breakpoints: { 640: { slidesPerView: 2 }, 980: { slidesPerView: 3 } },
+  });
+  const lightbox = document.querySelector("[data-photo-lightbox]");
+  const lightboxImage = lightbox?.querySelector("[data-lightbox-image]");
+  const counter = lightbox?.querySelector("[data-lightbox-counter]");
+  if (!lightbox || !lightboxImage || !counter) return;
+  let current = 0;
+  let zoom = 1;
+  let lastFocus;
+  const setImage = (index) => {
+    current = (index + photos.length) % photos.length;
+    zoom = 1;
+    lightboxImage.src = new URL(photos[current].src, siteRoot).href;
+    lightboxImage.alt = photos[current].alt || `Foto ${current + 1} do projeto`;
+    lightboxImage.style.transform = "scale(1)";
+    counter.textContent = `${current + 1} de ${photos.length}`;
+  };
+  const close = () => {
+    lightbox.hidden = true;
+    document.body.classList.remove("lightbox-open");
+    lastFocus?.focus();
+  };
+  const open = (index) => {
+    lastFocus = document.activeElement;
+    setImage(index);
+    lightbox.hidden = false;
+    document.body.classList.add("lightbox-open");
+    lightbox.querySelector("[data-lightbox-zoom-in]").focus();
+  };
+  carousel.addEventListener("click", (event) => {
+    const image = event.target.closest("img[data-gallery-index]");
+    if (image) open(Number(image.dataset.galleryIndex));
+  });
+  lightbox.querySelectorAll("[data-lightbox-close]").forEach((button) => button.addEventListener("click", close));
+  lightbox.querySelector("[data-lightbox-next]").addEventListener("click", () => setImage(current + 1));
+  lightbox.querySelector("[data-lightbox-previous]").addEventListener("click", () => setImage(current - 1));
+  lightbox.querySelector("[data-lightbox-zoom-in]").addEventListener("click", () => { zoom = Math.min(3, zoom + 0.25); lightboxImage.style.transform = `scale(${zoom})`; });
+  lightbox.querySelector("[data-lightbox-zoom-out]").addEventListener("click", () => { zoom = Math.max(1, zoom - 0.25); lightboxImage.style.transform = `scale(${zoom})`; });
+  lightbox.querySelector("[data-lightbox-zoom-reset]").addEventListener("click", () => setImage(current));
+  lightboxImage.addEventListener("wheel", (event) => { event.preventDefault(); zoom = Math.min(3, Math.max(1, zoom + (event.deltaY < 0 ? 0.15 : -0.15))); lightboxImage.style.transform = `scale(${zoom})`; }, { passive: false });
+  document.addEventListener("keydown", (event) => {
+    if (lightbox.hidden) return;
+    if (event.key === "Escape") close();
+    if (event.key === "ArrowRight") setImage(current + 1);
+    if (event.key === "ArrowLeft") setImage(current - 1);
+  });
 }
 
 function configureNavigation() {

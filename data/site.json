@@ -97,7 +97,14 @@
         "agropecuaria-alimentos-sustentabilidade",
         "educacao-formacao-profissional"
       ],
-      "years": [2026]
+      "years": [2026],
+      "gallery": [
+        {"src": "images/jovem-extensionista/198339.jpg", "alt": "Estudantes em visita técnica a uma propriedade rural."},
+        {"src": "images/jovem-extensionista/198343.jpg", "alt": "Equipe do projeto reunida em uma atividade de campo."},
+        {"src": "images/jovem-extensionista/198341.jpg", "alt": "Equipe em frente à produção da Fazenda Escola."},
+        {"src": "images/jovem-extensionista/198342.jpg", "alt": "Estudantes participando de uma atividade de formação."},
+        {"src": "images/jovem-extensionista/198340.jpg", "alt": "Estudantes reunidos em frente ao Sindicato dos Trabalhadores Rurais de Apodi."}
+      ]
     },
     {
       "id": "saneantes-agricultura-familiar",

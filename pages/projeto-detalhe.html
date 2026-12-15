@@ -15,8 +15,16 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../css/style.css?v=20261110-mobile1" />
-    <script src="../js/site.js?v=20261110-mobile1" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"
+      defer
+    ></script>
+    <link rel="stylesheet" href="../css/style.css?v=20261215-gallery1" />
+    <script src="../js/site.js?v=20261215-gallery1" defer></script>
   </head>
   <body data-view="project">
     <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
@@ -82,6 +90,19 @@
         <div data-project-area></div>
         <h1 class="section-title" data-project-title></h1>
         <p class="project-lead" data-project-summary></p>
+        <section class="project-gallery" data-project-gallery hidden aria-labelledby="gallery-title">
+          <div class="project-gallery__heading">
+            <h2 id="gallery-title">Registros do projeto</h2>
+            <p>Veja algumas atividades do Jovem extensionista.</p>
+          </div>
+          <div class="project-gallery__swiper swiper">
+            <div class="project-gallery__track swiper-wrapper" data-gallery-track></div>
+          </div>
+          <div class="project-gallery__controls">
+            <button class="carousel-button" type="button" data-gallery-previous aria-label="Foto anterior"><span aria-hidden="true">←</span></button>
+            <button class="carousel-button" type="button" data-gallery-next aria-label="Próxima foto"><span aria-hidden="true">→</span></button>
+          </div>
+        </section>
         <div class="detail-layout">
           <div class="detail-copy">
             <section>
@@ -118,6 +139,26 @@
         </div>
       </article>
     </main>
+    <div class="photo-lightbox" data-photo-lightbox hidden>
+      <div class="photo-lightbox__backdrop" data-lightbox-close></div>
+      <div class="photo-lightbox__dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="photo-lightbox__toolbar">
+          <h2 id="lightbox-title">Visualização da foto</h2>
+          <div>
+            <button type="button" data-lightbox-zoom-out aria-label="Reduzir zoom">−</button>
+            <button type="button" data-lightbox-zoom-reset aria-label="Restaurar zoom">100%</button>
+            <button type="button" data-lightbox-zoom-in aria-label="Aumentar zoom">+</button>
+            <button type="button" data-lightbox-close aria-label="Fechar visualização">×</button>
+          </div>
+        </div>
+        <div class="photo-lightbox__stage">
+          <button type="button" class="photo-lightbox__nav photo-lightbox__nav--previous" data-lightbox-previous aria-label="Foto anterior">←</button>
+          <img data-lightbox-image alt="" />
+          <button type="button" class="photo-lightbox__nav photo-lightbox__nav--next" data-lightbox-next aria-label="Próxima foto">→</button>
+        </div>
+        <p class="photo-lightbox__counter" data-lightbox-counter></p>
+      </div>
+    </div>
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
