@@ -164,6 +164,36 @@
         "educacao-formacao-profissional"
       ],
       "years": [2015, 2016]
+    },
+    {
+      "id": "computacao-na-escola",
+      "title": "Computação na Escola",
+      "summary": "Aulas de informática básica para estudantes de escolas associadas, alinhadas às competências previstas na BNCC.",
+      "description": "O projeto leva estudantes e servidores do IFRN a escolas associadas para oferecer aulas de informática básica. As atividades ampliam o acesso à cultura digital e apoiam aprendizagens que muitas vezes ainda não fazem parte da rotina escolar.",
+      "objectives": [
+        "Promover o acesso de estudantes à informática básica.",
+        "Apoiar o desenvolvimento de competências digitais relacionadas à BNCC.",
+        "Aproximar o IFRN das escolas e das demandas educacionais da comunidade."
+      ],
+      "methodology": "Aulas e oficinas práticas conduzidas por estudantes e servidores do IFRN em escolas associadas, com atividades adequadas à faixa etária e à infraestrutura disponível.",
+      "period": "2026",
+      "status": "Em execução",
+      "responsible": "Jackson da Cruz Costa",
+      "featured": true,
+      "cardTitle": "Computação na Escola",
+      "areas": ["Informática"],
+      "axes": [
+        "tecnologia-inovacao",
+        "educacao-formacao-profissional"
+      ],
+      "years": [2026],
+      "gallery": [
+        {"src": "images/computacao-na-escola/158987.jpg", "alt": "Estudantes em sala de aula durante uma atividade escolar."},
+        {"src": "images/computacao-na-escola/198346.jpg", "alt": "Estudantes aprendendo em uma sala de informática."},
+        {"src": "images/computacao-na-escola/198345.jpg", "alt": "Estudantes desenvolvendo uma atividade prática em grupo."},
+        {"src": "images/computacao-na-escola/163656.jpg", "alt": "Estudantes realizando uma experiência com componentes eletrônicos."},
+        {"src": "images/computacao-na-escola/198347.jpg", "alt": "Turma acompanhando uma aula em laboratório de informática."}
+      ]
     }
   ],
   "axes": [
